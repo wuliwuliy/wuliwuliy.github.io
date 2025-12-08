@@ -11,8 +11,9 @@
           transform: translate3d(0, 0 , 0);
 
   @include clearfix();
-  margin-bottom: 1em;
-
+  margin-bottom: 0em;
+  margin-top: 1em;
+  
   @media (orientation: portrait) {
     margin-top: 1em;
   }
@@ -29,7 +30,9 @@
     opacity: 1;
     -webkit-transition: opacity 0.2s ease-in-out;
             transition: opacity 0.2s ease-in-out;
-
+    
+    // hgb: 增加左侧内边距，避免头像贴边
+    padding-left: 0px;
     &:hover {
       opacity: 1;
     }
@@ -61,7 +64,7 @@
 }
 
 .sidebar__right {
-  margin-bottom: 1em;
+  margin-bottom: 0em;
 
   @include breakpoint($large) {
     position: relative;
@@ -82,10 +85,12 @@
 
 .author__avatar {
   display: table-cell;
-  vertical-align: top;
-  width: 36px;
+  // vertical-align: top;
+  vertical-align: middle;
+  // vertical-align: middle;
+  width: 72px;
   // set width only, for non-square avatars
-  // height: 36px;
+  height: 72px;
 
   @include breakpoint($large) {
     display: block;
@@ -94,7 +99,7 @@
   }
 
   img {
-    max-width: 175px;
+    max-width: 125px;
     border-radius: 50%;
 
     @include breakpoint($large) {
@@ -106,7 +111,10 @@
 
 .author__content {
   display: table-cell;
-  vertical-align: top;
+  
+  // ✅ 修改这里：改为 middle，让右边的文字内容垂直居中
+  vertical-align: middle;
+  
   padding-left: 15px;
   padding-right: 25px;
   line-height: 1;
@@ -119,6 +127,7 @@
   }
 }
 
+
 .author__name {
   margin: 0;
 
@@ -126,10 +135,14 @@
     margin-top: 10px;
     margin-bottom: 10px;
   }
+  // vertical-align: middle;
+
 }
 .sidebar .author__name {
   font-family: $sans-serif;
   font-size: $type-size-5;
+
+  // vertical-align: middle;
 }
 
 .sidebar .author__desktop {

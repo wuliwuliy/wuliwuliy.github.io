@@ -14,3 +14,46 @@
 
 <!-- For all browsers -->
 <link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+
+<!-- ✅ 强制样式覆盖区域 (已针对 academicpages 结构优化) ✅ -->
+<style>
+  /* ... 你之前的代码 ... */
+
+  /* ✅ 1. 核心修复：强制头部容器自适应宽度 */
+  .masthead .wrapper {
+    /* 强制宽度为 100%，让它跟随浏览器窗口变化 */
+    width: 100% !important; 
+    
+    /* 设置最大宽度，建议和正文保持一致（例如 100% 或者 1920px） */
+    max-width: 100% !important; 
+    
+    /* 左右留出呼吸间距，防止贴死屏幕边缘 */
+    /* 这里的 40px 建议和你刚才给 sidebar 设置的 padding-left 保持视觉一致 */
+    padding-left: 40px !important; 
+    padding-right: 0px !important;
+    
+    /* 确保居中 */
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* ✅ 2. 优化导航栏布局，让它更灵活 */
+  .greedy-nav {
+    /* 使用 Flex 布局，让 "Guanbo Huang" 和 "菜单" 自动撑开 */
+    display: flex !important;
+    justify-content: space-between !important; 
+    align-items: center !important;
+    width: 100% !important;
+  }
+
+  /* ✅ 3. 调整菜单链接的间距 (修改你之前的 margin-right) */
+  /* 如果设为 0px，它们会挤在一起。建议给一点动态间距 */
+  .greedy-nav .visible-links li {
+    margin-right: 2rem !important; /* 使用 rem 单位，随字体缩放 */
+  }
+  
+  /* 最后一个菜单项不需要右边距 */
+  .greedy-nav .visible-links li:last-child {
+    margin-right: 0 !important;
+  }
+</style>

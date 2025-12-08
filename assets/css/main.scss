@@ -7,7 +7,6 @@
  * Note that the files are processed in the order they are imported, so they are partly
    sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
  */
-
 @import
     "vendor/breakpoint/breakpoint",
 
@@ -41,3 +40,114 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"
 ;
+
+.pub-entry {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid #f2f3f3;
+}
+
+.pub-left {
+  flex: 0 0 30%;
+  max-width: 320px;
+}
+
+.pub-right {
+  flex: 1;
+}
+
+.pub-thumb-wrapper {
+  position: relative;
+}
+
+.pub-thumb {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+}
+
+.pub-area {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #444;
+}
+
+.pub-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.pub-title a {
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  text-decoration: underline;
+}
+
+.pub-authors {
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.pub-venue-year {
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.pub-bullets {
+  margin: 8px 0 10px 1.2em;
+}
+
+.pub-bullets li {
+  margin-bottom: 4px;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pub-badge {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pub-badge-arxiv {
+  background-color: #d64232;
+  border-color: #d64232;
+  color: #fff;
+}
+
+// .layout--single .page__inner-wrap,
+// .layout--single .page__content {
+//   max-width: 100% !important;
+// }
+
+// /* ===== 只把内容区域拉宽一点，别动布局结构 ===== */
+
+// @media (min-width: 4024px) {
+//   /* 这个容器是包住 sidebar + 正文的最大宽度限制 */
+//   .initial-content {
+//     max-width: 4000px;   /* 可以改成 1100 / 1300，看你喜欢多宽 */
+//   }
+// }
+
+.author-me-link {
+  color: #fc8803;                    /* 名字颜色 */
+  font-weight: bold;                 /* 粗一点，更显眼 */
+  text-decoration: underline;        /* 开下划线 */
+  text-decoration-color: #fc8803;    /* 下划线也是橙色 */
+  text-decoration-thickness: 1.5px;  /* 下划线稍微粗一点，可调 */
+  text-underline-offset: 2px;        /* 和文字拉开一点距离，可调 */
+}

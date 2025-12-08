@@ -1,0 +1,53 @@
+<!-- {% include base_path %}
+
+<meta charset="utf-8">
+
+{% include seo.html %}
+
+<link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+For all browsers
+<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">-->
+
+
+
+{% include base_path %}
+
+<meta charset="utf-8">
+
+{% include seo.html %}
+
+<link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">
+
+<!-- ✅ 在这里添加平滑滚动样式的代码 ✅ -->
+<style>
+  /* 开启全局平滑滚动 */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* 非常重要：防止内容被顶部导航栏遮挡 
+     因为点击锚点跳转时，浏览器默认会将锚点置顶，
+     但这会导致标题被固定的导航栏盖住。
+     scroll-margin-top 会在跳转位置上方留出 80px 的空间。
+     你可以根据你导航栏的实际高度调整这个数值（比如 60px 或 100px）。
+  */
+  :target {
+    scroll-margin-top: 80px; 
+  }
+</style>

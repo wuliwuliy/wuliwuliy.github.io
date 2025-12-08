@@ -6,79 +6,163 @@
   {% assign teaser = site.teaser %}
 {% endif %}
 
+{% if post.header.hover_teaser %}
+  {% capture hover_teaser %}{{ post.header.hover_teaser }}{% endcapture %}
+{% else %}
+  {% assign hover_teaser = nil %}
+{% endif %}
+
 {% if post.id %}
   {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
 {% else %}
   {% assign title = post.title %}
 {% endif %}
 
-<div class="{{ include.type | default: "list" }}__item">
-  <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if include.type == "grid" and teaser %}
-      <div class="archive__item-teaser">
-        <img src=
-          {% if teaser contains "://" %}
-            "{{ teaser }}"
-          {% else %}
-            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
+{% if post.collection == 'publications' %}
+
+  <style>
+  .pub-img-box {
+    position: relative !important;
+    width: 100%;
+    display: block;
+    line-height: 0;  
+  }
+
+  .pub-img-inner {
+    overflow: hidden;   
+    border-radius: 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35); /* 调回了比较自然的阴影浓度 */
+    position: relative;
+    width: 100%;
+  }
+
+  .pub-img-base {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+    object-fit: cover;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    transform: scale(1.02);
+    transform-origin: center center;
+  }
+
+  .pub-img-overlay {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 5;
+    transform: scale(1.02);
+    transform-origin: center center;
+  }
+
+  .pub-img-box:hover .pub-img-overlay { opacity: 1 !important; }
+  .pub-img-box:hover .pub-img-base { opacity: 0; }
+
+  .pub-badge {
+    position: absolute;
+    top: 20px;
+    left: -14px;   
+    background-color: #003366;
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    z-index: 20;
+    box-shadow: 3px 3px 5px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+</style>
+
+  <div class="pub-entry" style="
+      display: flex; 
+      align-items: center; 
+      gap: 25px; 
+      margin-bottom: {% if include.is_last %}0{% else %}0rem{% endif %};
+      border-bottom: none !important; /* 🔥 关键修改 2：强制去除底部横线 */
+  ">
+    
+    <div class="pub-left" style="width: 30%; min-width: 160px; max-width: 240px; padding-left: 10px;">
+      {% if teaser %}
+        <div class="pub-img-box">
+          {% if post.badge %}
+            <span class="pub-badge">{{ post.badge }}</span>
           {% endif %}
-          alt="">
-      </div>
-    {% endif %}
 
-    <h2 class="archive__item-title" itemprop="headline">
-      {% if post.link %}
-        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-      {% else %}
-        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+          <div class="pub-img-inner">
+            <img src={% if teaser contains "://" %}"{{ teaser }}"{% else %}"{{ teaser | prepend: "/" | prepend: base_path }}"{% endif %}
+                alt="" class="pub-img-base">
+            {% if hover_teaser %}
+              <img src={% if hover_teaser contains "://" %}"{{ hover_teaser }}"{% else %}"{{ hover_teaser | prepend: "/" | prepend: base_path }}"{% endif %}
+                  alt="" class="pub-img-overlay">
+            {% endif %}
+          </div>
+        </div>
       {% endif %}
-    </h2>
-    
-    {% if post.read_time %}
-      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
-    {% endif %}
+    </div>
 
-        {% if post.collection == 'teaching' %}
-          <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif post.collection == 'publications' %}
-          <p>Published in <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif post.date %}
-         <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
+    <div class="pub-right" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+      
+      <h2 style="font-size: 1.1rem; margin: 0 0 10px 0; font-weight: 700; line-height: 1.2;">
+        {% if post.projecturl %}
+          <a href="{{ post.projecturl }}" style="text-decoration: none; color: #153a72;">{{ title }}</a>
+        {% elsif post.paperurl %}
+          <a href="{{ post.paperurl }}" style="text-decoration: none; color: #153a72;">{{ title }}</a>
+        {% else %}
+          <a href="{{ base_path }}{{ post.url }}" rel="permalink" style="text-decoration: none; color: #153a72;">{{ title }}</a>
         {% endif %}
+      </h2>
 
-    {% if post.excerpt and site.read_more != 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
-    {% elsif post.excerpt and site.read_more == 'enabled' %}
-    <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
-    {% endif %}
-    
-    {% if post.citation and post.paperurl and post.slidesurl and post.bibtexurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.slidesurl }}">Download Slides</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
-    {% elsif post.citation and post.paperurl and post.slidesurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.slidesurl }}">Download Slides</a></p>
-    {% elsif post.citation and post.paperurl and post.bibtexurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
-    {% elsif post.citation and post.paperurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Download Paper</a></p>
-    {% elsif post.citation and post.slidesurl and post.bibtexurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}">Download Slides</a> | <a href="{{ post.bibtexurl}}">Download Bibtex</a></p>
-    {% elsif post.citation and post.slidesurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}">Download Slides</a></p>
-    {% elsif post.citation and post.bibtexurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
-    {% elsif post.citation %}
-      <p>Recommended citation: {{ post.citation }}</p>
-    {% elsif post.paperurl and post.bibtexurl %}
-      <p><a href=" {{ post.paperurl }} ">Download Paper</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
-    {% elsif post.paperurl %}
-      <p><a href=" {{ post.paperurl }} ">Download Paper</a></p>
-    {% elsif post.slidesurl and post.bibtexurl %}
-      <p><a href="{{ post.slidesurl }}">Download Slides</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
-    {% elsif post.slidesurl %}
-      <p><a href="{{ post.slidesurl }}">Download Slides</a></p>
-    {% elsif post.bibtexurl %}
-      <p><a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
-    {% endif %}
+      {% if post.authors %}
+        <div style="font-size: 0.9rem; color: #555; margin-bottom: 8px;">
+          {{ post.authors | markdownify | remove: '<p>' | remove: '</p>' }}
+        </div>
+      {% endif %}
 
-  </article>
-</div>
+      {% if post.excerpt %}
+        <div style="font-size: 0.9rem; color: #333; margin-bottom: 15px; line-height: 1.6;">
+          {{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}
+        </div>
+      {% endif %}
+
+      <div class="pub-bottom-row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; font-size: 0.85rem;">
+        <div class="pub-links">
+          {% if post.paperurl %} <a href="{{ post.paperurl }}" style="margin-right: 10px; text-decoration: none; color: #d9534f; border: 1px solid #d9534f; padding: 2px 6px; border-radius: 3px;">PDF</a> {% endif %}
+          {% if post.codeurl %} <a href="{{ post.codeurl }}" style="margin-right: 10px; text-decoration: none; color: #333; border: 1px solid #333; padding: 2px 6px; border-radius: 3px;">Code</a> {% endif %}
+          {% if post.projecturl %} <a href="{{ post.projecturl }}" style="margin-right: 10px; text-decoration: none; color: #0275d8; border: 1px solid #0275d8; padding: 2px 6px; border-radius: 3px;">Project Page</a> {% endif %}
+        </div>
+
+        <div class="pub-venue-date" style="text-align: right; color: #000; font-weight: 800; font-style: normal; font-size: 0.9rem; background-color: #f0f0f0; padding: 2px 8px; border-radius: 4px;">
+          {% if post.venue %}{{ post.venue }} {% endif %}
+          {{ post.date | default: "1900-01-01" | date: "%Y-%m-%d" }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+{% else %}
+  <div class="{{ include.type | default: "list" }}__item">
+    <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
+      {% if include.type == "grid" and teaser %}
+        <div class="archive__item-teaser">
+          <img src={% if teaser contains "://" %}"{{ teaser }}"{% else %}"{{ teaser | prepend: "/images/" | prepend: base_path }}"{% endif %} alt="">
+        </div>
+      {% endif %}
+      <h2 class="archive__item-title" itemprop="headline">
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      </h2>
+      {% if post.read_time %}
+        <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
+      {% endif %}
+      {% if post.excerpt %}<p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
+    </article>
+  </div>
+{% endif %}
